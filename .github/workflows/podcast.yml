@@ -37,7 +37,7 @@ jobs:
       - name: Generate today's episode and RSS feed
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
+          NOTION_PARENT_PAGE_ID: 3ed0be32-512f-817d-acc7-fabaf54f72bc
           PODCAST_BASE_URL: https://ciaccapietro-jpg.github.io/daily-podcast
           TTS_VOICE: it-IT-ElsaNeural
         run: python scripts/build_podcast.py
