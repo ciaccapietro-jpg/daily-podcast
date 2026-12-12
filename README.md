@@ -18,9 +18,9 @@ La domenica non viene generato alcun episodio. Il workflow fallisce in modo espl
 Nel repository apri **Settings → Secrets and variables → Actions → New repository secret** e crea:
 
 - `NOTION_TOKEN`: il token API della connessione Notion chiamata **daily podcast**. Incollalo direttamente nel campo Secret di GitHub; non pubblicarlo nel repository e non inviarlo in chat.
-- `NOTION_PARENT_PAGE_ID`: ID della pagina archivio mensile Notion. Per dicembre 2026 è `4330be32512f81ccad32c8323df7d47f`. Ogni mese questo valore dovrà essere aggiornato all'archivio del nuovo mese, a meno che in futuro non venga sostituito con una pagina indice permanente.
+- `NOTION_PARENT_PAGE_ID`: ID della pagina principale Notion **Daily World & Economics Tutor**: `3ed0be32512f817dacc7fabaf54f72bc`. Lo script individua automaticamente l'archivio del mese corrente e la pagina del giorno.
 
-La connessione Notion deve avere accesso in lettura alla pagina archivio e alle pagine giornaliere contenute al suo interno.
+Condividi la pagina principale **Daily World & Economics Tutor** con la connessione Notion `daily podcast`, così che possa leggere anche gli archivi mensili e le pagine giornaliere contenute al loro interno.
 
 ### 2. Attiva GitHub Pages
 
