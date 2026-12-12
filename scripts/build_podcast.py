@@ -16,7 +16,7 @@ import requests
 import edge_tts
 
 NOTION_TOKEN = os.environ["NOTION_TOKEN"]
-PARENT_PAGE_ID = os.getenv("NOTION_PARENT_PAGE_ID", "4330be32-512f-81cc-ad32-c8323df7d47f")
+PARENT_PAGE_ID = os.getenv("NOTION_PARENT_PAGE_ID", "3ed0be32-512f-817d-acc7-fabaf54f72bc")
 BASE_URL = os.getenv("PODCAST_BASE_URL", "https://ciaccapietro-jpg.github.io/daily-podcast").rstrip("/")
 VOICE = os.getenv("TTS_VOICE", "it-IT-ElsaNeural")
 TZ = ZoneInfo("Europe/Rome")
@@ -74,20 +74,27 @@ def parse_italian_date(title):
 
 def find_today_page():
     today = datetime.now(TZ).date()
-    candidates = []
+    month_name = next(name for name, number in MONTHS.items() if number == today.month).capitalize()
+    archive_title = f"{month_name} {today.year}"
+    archive_id = None
     for block in all_children(PARENT_PAGE_ID):
+        if block.get("type") == "child_page" and page_title(block).strip() == archive_title:
+            archive_id = block["id"]
+            break
+    if not archive_id:
+        raise RuntimeError(
+            f"Archivio Notion '{archive_title}' non trovato sotto la pagina principale. "
+            "Controlla che la connessione Notion abbia accesso alla pagina principale."
+        )
+    for block in all_children(archive_id):
         if block.get("type") == "child_page":
             title = page_title(block)
-            date = parse_italian_date(title)
-            if date == today:
-                candidates.append((date, title, block["id"]))
-    if not candidates:
-        raise RuntimeError(
-            f"Nessuna pagina Notion per {today:%d/%m/%Y} trovata nell'archivio mensile. "
-            "Controlla che il briefing sia stato pubblicato e che la connessione Notion "
-            "abbia accesso all'archivio."
-        )
-    return candidates[0]
+            if parse_italian_date(title) == today:
+                return today, title, block["id"]
+    raise RuntimeError(
+        f"Nessuna pagina Notion per {today:%d/%m/%Y} trovata in '{archive_title}'. "
+        "Controlla che il briefing sia stato pubblicato prima dell'esecuzione."
+    )
 
 
 def rich_text(block_data):
