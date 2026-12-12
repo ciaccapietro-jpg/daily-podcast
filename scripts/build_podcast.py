@@ -217,7 +217,6 @@ def build_feed(episodes_dir, feed_path):
             "length": str(audio.stat().st_size),
             "type": "audio/mpeg",
         })
-        tag(item, "itunes:duration", "0")
     ET.indent(rss, space="  ")
     feed_path.write_bytes(ET.tostring(rss, encoding="utf-8", xml_declaration=True))
 
